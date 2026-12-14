@@ -101,6 +101,11 @@ namespace rg
 		m_camera3D.fovy = fov;
 	}
 
+	void Camera::setDrawMode(CameraDrawMode mode)
+	{
+		m_drawMode = mode;
+	}
+
 	CameraRender Camera::render()
 	{
 		return {*this};

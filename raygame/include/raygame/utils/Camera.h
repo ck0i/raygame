@@ -28,8 +28,8 @@ namespace rg
 
 	/**
 	 * @brief Handles camera rendering for both 2D and 3D
-	 * Wraps BeginDrawMode and EndDrawMode in a RAII wrapper, to handle per frame begin and end out of scope
-	 * Usage: Place inside a if statement, or a block and the camera will automatically handle ending the drawmode
+	 * Wraps BeginDrawMode and EndDrawMode in a RAII wrapper handles per frame begin, and ends rendering when out of scope
+	 * Usage: Place inside a if statement, or a scope block and the camera will automatically handle ending the drawmode
 	 */
 	class CameraRender
 	{
@@ -136,6 +136,12 @@ namespace rg
 		 * @param fov Camera FOV
 		 */
 		void setFOV(float fov);
+
+		/**
+		 * @brief Set cameras draw mode
+		 * @param mode New draw mode
+		 */
+		void setDrawMode(CameraDrawMode mode);
 
 		/**
 		 * Begins rendering using this camera

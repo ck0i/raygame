@@ -21,9 +21,14 @@ namespace rg
 		SetTargetFPS(static_cast<int>(fps));
 	}
 
+	void App::close()
+	{
+		m_shouldClose = true;
+	}
+
 	bool App::shouldDraw(Color color) const
 	{
-		if (WindowShouldClose()) return false;
+		if (WindowShouldClose() || m_shouldClose) return false;
 		if (m_hasCalledBeginFrame)
 			EndDrawing();
 

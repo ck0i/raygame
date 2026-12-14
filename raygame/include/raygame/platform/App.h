@@ -43,6 +43,11 @@ namespace rg
 		void setTargetFps(std::uint32_t fps) const;
 
 		/**
+		 * @brief Sets the window state to close
+		 */
+		void close();
+
+		/**
 		 * @brief Defines if the application should draw
 		 * Calls begin, and end drawing, per each loop.
 		 * Checks if the window should be open and we can draw in it.
@@ -55,6 +60,7 @@ namespace rg
 		int m_width{};
 		int m_height{};
 
+		bool         m_shouldClose{};
 		mutable bool m_hasCalledBeginFrame{};
 	};
 } // namespace rg
