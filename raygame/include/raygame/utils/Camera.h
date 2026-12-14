@@ -16,9 +16,18 @@ namespace rg
 	};
 
 	/**
-	 * @brief 3D camera
+	 * @brief Defines the mode this camera will draw in
 	 */
-	class Camera3D
+	enum class CameraDrawMode : std::uint8_t
+	{
+		E3D = 0,
+		E2D
+	};
+
+	/**
+	 * @brief Raygame camera abstraction, handles both 2D and 3D cameras
+	 */
+	class Camera
 	{
 	public:
 		/**
@@ -26,8 +35,8 @@ namespace rg
 		 * @param position
 		 * @param rotation
 		 */
-		Camera3D(Vector3 position, Vector3 rotation);
-		Camera3D();
+		Camera(Vector3 position, Vector3 rotation);
+		Camera();
 
 		/**
 		 * @brief Set the cameras perspective
@@ -62,33 +71,42 @@ namespace rg
 		 * @brief Get the camera position
 		 * @return Vector3 Camera position
 		 */
-		[[nodiscard]] Vector3 getPosition() const { return m_camera.position; }
+		[[nodiscard]] Vector3 getPosition() const { return m_camera3D.position; }
 
 		/**
 		 * @brief Get the camera rotation
 		 * @return Vector3 Camera rotation
 		 */
-		[[nodiscard]] Vector3 getRotation() const { return m_camera.target; }
+		[[nodiscard]] Vector3 getRotation() const { return m_camera3D.target; }
 
 		/**
 		 * @brief Get the cameras FOV
 		 * @return float Camera FOV
 		 */
-		[[nodiscard]] float getFOV() const { return m_camera.fovy; }
+		[[nodiscard]] float getFOV() const { return m_camera3D.fovy; }
 
 		/**
 		 * @brief Get the raw raylib camera
-		 * @return const Camera& Raylib camera
+		 * @return Camera& Raylib camera
 		 */
-		[[nodiscard]] const Camera& getCamera() { return m_camera; }
+		[[nodiscard]] Camera3D& getCamera3D() { return m_camera3D; }
 
 		/**
 		 * @brief Get the raw raylib camera
-		 * @return const Camera& Raylib camera
+		 * @return Camera& Raylib camera
 		 */
-		[[nodiscard]] Camera* getCameraPtr() { return &m_camera; }
+		[[nodiscard]] Camera2D& getCamera2D() { return m_camera2D; }
+
+		/**
+		 * @brief Get the cameras draw mode
+		 * @return CameraDrawMode Camera draw mode
+		 */
+		[[nodiscard]] CameraDrawMode getDrawMode() { return m_drawMode; }
 
 	private:
-		Camera m_camera{};
+		Camera3D m_camera3D{};
+		Camera2D m_camera2D{};
+
+		CameraDrawMode m_drawMode{CameraDrawMode::E3D};
 	};
 } // namespace rg

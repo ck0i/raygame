@@ -1,5 +1,5 @@
 #pragma once
-#include <raygame/utils/Camera3D.h>
+#include <raygame/utils/Camera.h>
 
 #include <raylib.h>
 
@@ -8,12 +8,6 @@
 
 namespace rg
 {
-	enum class AppDrawMode : std::uint8_t
-	{
-		E3D = 0,
-		E2D
-	};
-
 	/**
 	 * @brief Handles the application state creation
 	 * Creates and initializes the window
@@ -37,10 +31,10 @@ namespace rg
 		~App();
 
 		/**
-		 * @brief Sets the draw mode for the application
-		 * @param mode New draw mode
+		 * @brief Set the mouse to be captured
+		 * @param isCaptured Captures the mouse
 		 */
-		void setDrawMode(AppDrawMode mode);
+		void setMouseCaptured(bool isCaptured) const;
 
 		/**
 		 * @brief Begins drawing in the targeted drawmode
@@ -48,7 +42,7 @@ namespace rg
 		 * @return true Can draw in the targeted mode
 		 * @return false Can not draw in the targeted mode
 		 */
-		bool beginDrawMode(Camera3D camera);
+		bool beginDrawMode(Camera& camera);
 
 		/**
 		 * @brief Ends drawing in the targeted mode
@@ -70,17 +64,11 @@ namespace rg
 		 */
 		[[nodiscard]] bool shouldDraw(Color color) const;
 
-		/**
-		 * @brief Get the apps current draw mode
-		 * @return AppDrawMode Applications draw mode
-		 */
-		[[nodiscard]] AppDrawMode getDrawMode() { return m_drawMode; }
-
 	private:
 		int m_width{};
 		int m_height{};
 
-		AppDrawMode m_drawMode{AppDrawMode::E3D};
+		Camera* m_currentCamera{nullptr};
 
 		mutable bool m_hasCalledBeginFrame{};
 	};

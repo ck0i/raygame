@@ -8,6 +8,7 @@ namespace rg
 	    : m_width(width), m_height(height)
 	{
 		InitWindow(m_width, m_height, gameTitle.c_str());
+		SetExitKey(KEY_NULL); // Disable automatic close on key escape being pressed
 	}
 
 	App::~App()
@@ -33,22 +34,47 @@ namespace rg
 		return true;
 	}
 
-	bool App::beginDrawMode(Camera3D camera)
+	bool App::beginDrawMode(Camera& camera)
 	{
-		if (m_drawMode == AppDrawMode::E3D)
-			BeginMode3D(camera.getCamera());
+		m_currentCamera = &camera;
+
+		switch (camera.getDrawMode())
+		{
+		case CameraDrawMode::E3D:
+			BeginMode3D(camera.getCamera3D());
+			break;
+		case CameraDrawMode::E2D:
+			BeginMode2D(camera.getCamera2D());
+			break;
+		}
 
 		return true;
 	}
 
+	void App::setMouseCaptured(bool isCaptured) const
+	{
+		if (isCaptured)
+		{
+			DisableCursor();
+			return;
+		}
+
+		EnableCursor();
+	}
+
 	void App::endDrawMode()
 	{
-		switch (m_drawMode)
+		if (m_currentCamera == nullptr)
 		{
-		case AppDrawMode::E3D:
+			return; // TODO: Setup a callback for debug logging
+		}
+
+		switch (m_currentCamera->getDrawMode())
+		{
+		case CameraDrawMode::E3D:
 			EndMode3D();
 			break;
-		case AppDrawMode::E2D:
+		case CameraDrawMode::E2D:
 			EndMode2D();
 			break;
 		}
