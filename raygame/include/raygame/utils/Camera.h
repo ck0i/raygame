@@ -6,6 +6,8 @@
 
 namespace rg
 {
+	class Camera;
+
 	/**
 	 * @brief Cameras perspective
 	 */
@@ -25,18 +27,67 @@ namespace rg
 	};
 
 	/**
+	 * @brief Handles camera rendering for both 2D and 3D
+	 * Wraps BeginDrawMode and EndDrawMode in a RAII wrapper, to handle per frame begin and end out of scope
+	 * Usage: Place inside a if statement, or a block and the camera will automatically handle ending the drawmode
+	 */
+	class CameraRender
+	{
+	public:
+		CameraRender(const CameraRender&)            = default;
+		CameraRender& operator=(const CameraRender&) = default;
+
+		CameraRender(CameraRender&&)            = delete;
+		CameraRender& operator=(CameraRender&&) = delete;
+
+		/**
+		 * @brief Starts rendering from the cameras target draw mode
+		 * @param camera Target camera to render with
+		 */
+		CameraRender(Camera& camera);
+		~CameraRender();
+
+		/**
+		 * @brief Tells the renderer, it can render, as the camera is not nullptr
+		 * @return true Camera exists and can render
+		 * @return false Camera does not exit and cant render
+		 */
+		explicit operator bool() { return m_camera != nullptr; }
+
+		/**
+		 * @brief Get the cameras draw mode
+		 * @return CameraDrawMode Camera draw mode
+		 */
+		[[nodiscard]] CameraDrawMode getDrawMode() const;
+
+	private:
+		Camera* m_camera{nullptr};
+	};
+
+	/**
 	 * @brief Raygame camera abstraction, handles both 2D and 3D cameras
 	 */
 	class Camera
 	{
 	public:
 		/**
-		 * @brief
-		 * @param position
-		 * @param rotation
+		 * @brief Creates a new 3D camera
+		 * @param position Camera position
+		 * @param rotation Camera rotation
 		 */
 		Camera(Vector3 position, Vector3 rotation);
+
+		/**
+		 * @brief Default constructs a 3D camera
+		 */
 		Camera();
+
+		/**
+		 * @brief Creates a new 2D camera
+		 * @param position Camera position
+		 * @param rotation Camera rotation
+		 */
+		Camera(Vector2 position, float rotation);
 
 		/**
 		 * @brief Set the cameras perspective
@@ -51,21 +102,45 @@ namespace rg
 		void setPosition(Vector3 position);
 
 		/**
+		 * @brief Set the cameras position
+		 * @param position Camera position
+		 */
+		void setPosition(Vector2 position);
+
+		/**
 		 * @brief Set the camera rotation
 		 * @param rotation Camera rotation
 		 */
 		void setRotation(Vector3 rotation);
 
 		/**
-		 * @brief Updates the camera
+		 * @brief Set cameras rotation
+		 * @param rotation Camera rotation
 		 */
-		void updateCamera();
+		void setRotation(float rotation);
+
+		/**
+		 * @brief Set the camera 2D zoom
+		 * @param zoom Camera zoom
+		 */
+		void setCameraZoom(float zoom);
+
+		/**
+		 * @brief Set the camera 2D offset
+		 * @param offset New camera offset
+		 */
+		void setCameraOffset(Vector2 offset);
 
 		/**
 		 * @brief Set the camera FOV
 		 * @param fov Camera FOV
 		 */
 		void setFOV(float fov);
+
+		/**
+		 * Begins rendering using this camera
+		 */
+		CameraRender render();
 
 		/**
 		 * @brief Get the camera position

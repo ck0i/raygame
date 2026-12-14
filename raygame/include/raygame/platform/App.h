@@ -37,19 +37,6 @@ namespace rg
 		void setMouseCaptured(bool isCaptured) const;
 
 		/**
-		 * @brief Begins drawing in the targeted drawmode
-		 * @param camera Camera to draw with
-		 * @return true Can draw in the targeted mode
-		 * @return false Can not draw in the targeted mode
-		 */
-		bool beginDrawMode(Camera& camera);
-
-		/**
-		 * @brief Ends drawing in the targeted mode
-		 */
-		void endDrawMode();
-
-		/**
 		 * @brief Set the windows target FPS
 		 * @param fps Target FPS
 		 */
@@ -67,8 +54,6 @@ namespace rg
 	private:
 		int m_width{};
 		int m_height{};
-
-		Camera* m_currentCamera{nullptr};
 
 		mutable bool m_hasCalledBeginFrame{};
 	};

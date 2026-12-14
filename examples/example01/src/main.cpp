@@ -20,12 +20,9 @@ int main(int argc, const char* argv[])
 	example.setMouseCaptured(true);
 	while (example.shouldDraw(BLUE))
 	{
-		camera.updateCamera();
-
-		if (example.beginDrawMode(camera))
+		if (auto render = camera.render())
 		{
 			DrawGrid(10, 1.0F);
-			example.endDrawMode();
 		}
 
 		DrawText("Test", 150, 150, 20, BLACK);

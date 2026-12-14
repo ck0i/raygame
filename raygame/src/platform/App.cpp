@@ -34,23 +34,6 @@ namespace rg
 		return true;
 	}
 
-	bool App::beginDrawMode(Camera& camera)
-	{
-		m_currentCamera = &camera;
-
-		switch (camera.getDrawMode())
-		{
-		case CameraDrawMode::E3D:
-			BeginMode3D(camera.getCamera3D());
-			break;
-		case CameraDrawMode::E2D:
-			BeginMode2D(camera.getCamera2D());
-			break;
-		}
-
-		return true;
-	}
-
 	void App::setMouseCaptured(bool isCaptured) const
 	{
 		if (isCaptured)
@@ -60,23 +43,5 @@ namespace rg
 		}
 
 		EnableCursor();
-	}
-
-	void App::endDrawMode()
-	{
-		if (m_currentCamera == nullptr)
-		{
-			return; // TODO: Setup a callback for debug logging
-		}
-
-		switch (m_currentCamera->getDrawMode())
-		{
-		case CameraDrawMode::E3D:
-			EndMode3D();
-			break;
-		case CameraDrawMode::E2D:
-			EndMode2D();
-			break;
-		}
 	}
 } // namespace rg
