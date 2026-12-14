@@ -8,15 +8,15 @@ namespace rg
 	/**
 	 * @brief Renders models into the scene
 	 */
-	class ModelRendererComponent final : public IComponent
+	class MeshComponent final : public IComponent
 	{
 	public:
 		/**
 		 * @brief Creates a new model renderer component
 		 * @param model Model to initialize with
 		 */
-		ModelRendererComponent(Model& model);
-		ModelRendererComponent() = default;
+		MeshComponent(Model& model);
+		MeshComponent() = default;
 
 		/**
 		 * @brief Updates the model renderer

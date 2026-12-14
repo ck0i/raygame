@@ -27,18 +27,18 @@ namespace rg
 		 */
 		virtual void update(float deltaTime) = 0;
 
+		/**
+		 * @brief Get components owner
+		 * @return Entity* Components owner
+		 */
+		[[nodiscard]] Entity* getOwner() { return m_owner; }
+
 	protected:
 		/**
 		 * @brief Set the components entity owner
 		 * @param entity Entity that owns the component
 		 */
 		void setOwner(Entity& entity) { m_owner = &entity; };
-
-		/**
-		 * @brief Get components owner
-		 * @return Entity* Components owner
-		 */
-		[[nodiscard]] Entity* getOwner() { return m_owner; }
 
 	private:
 		friend class Entity;

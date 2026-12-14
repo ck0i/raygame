@@ -1,14 +1,14 @@
-#include <raygame/components/ModelRendererComponent.h>
+#include <raygame/components/MeshComponent.h>
 #include <raygame/components/TransformComponent.h>
 
 namespace rg
 {
-	ModelRendererComponent::ModelRendererComponent(Model& model)
+	MeshComponent::MeshComponent(Model& model)
 	    : m_model(&model)
 	{
 	}
 
-	void ModelRendererComponent::update(float deltaTime)
+	void MeshComponent::update(float deltaTime)
 	{
 		if (m_model == nullptr) return;
 

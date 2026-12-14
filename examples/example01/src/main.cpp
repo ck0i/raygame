@@ -8,7 +8,7 @@
 #include <raygame/utils/Texture.h>
 
 #include <raygame/components/TransformComponent.h>
-#include <raygame/components/ModelRendererComponent.h>
+#include <raygame/components/MeshComponent.h>
 
 constexpr int DEFAULT_WIDTH  = 800;
 constexpr int DEFAULT_HEIGHT = 600;
@@ -41,7 +41,7 @@ int main(int argc, const char* argv[])
 
 	rg::Entity testCube;
 	testCube.addComponent<rg::TransformComponent>();
-	testCube.addComponent<rg::ModelRendererComponent>(model);
+	testCube.addComponent<rg::MeshComponent>(model);
 
 	// Add the entity then get it from the loaded entity list
 	rg::EntityId testCubeId     = exampleScene.addEntity(std::move(testCube));
