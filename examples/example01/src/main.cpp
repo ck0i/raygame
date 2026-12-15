@@ -39,13 +39,14 @@ int main(int argc, const char* argv[])
 	// Setup scene
 	rg::Scene exampleScene;
 
+	// Setup test cube entity
 	rg::Entity testCube;
 	testCube.addComponent<rg::TransformComponent>();
 	testCube.addComponent<rg::MeshComponent>(model);
 
 	// Add the entity then get it from the loaded entity list
-	rg::EntityId testCubeId     = exampleScene.addEntity(std::move(testCube));
-	auto*        testCubeEntity = exampleScene.getEntity(testCubeId);
+	rg::EntityId testCubeId     = exampleScene.addEntity(testCube);
+	rg::Entity*  testCubeEntity = exampleScene.getEntity(testCubeId);
 
 	while (example.shouldDraw(BLUE))
 	{
@@ -57,7 +58,6 @@ int main(int argc, const char* argv[])
 		    render.getDrawMode() == rg::CameraDrawMode::E3D)
 		{
 			exampleScene.update(1.0F);
-
 			DrawGrid(10, 1.0F);
 		}
 

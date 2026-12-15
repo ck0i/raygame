@@ -8,7 +8,7 @@ namespace rg
 			entity.update(deltaTime);
 	}
 
-	EntityId Scene::addEntity(Entity entity)
+	EntityId Scene::addEntity(Entity& entity)
 	{
 		m_nextEntityId++;
 		m_entities.emplace(m_nextEntityId, std::move(entity));

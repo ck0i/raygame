@@ -24,6 +24,12 @@ namespace rg
 		 */
 		void update(float deltaTime) override;
 
+		/**
+		 * @brief Set the mesh model to a different one
+		 * @param model New model
+		 */
+		void setModel(Model& model);
+
 	private:
 		Model* m_model{nullptr};
 	};

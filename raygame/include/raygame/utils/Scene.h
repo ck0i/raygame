@@ -29,7 +29,7 @@ namespace rg
 		 * @brief Adds a new entity to the scene
 		 * @param entity New entity
 		 */
-		EntityId addEntity(Entity entity);
+		EntityId addEntity(Entity& entity);
 
 		/**
 		 * @brief Removes an entity from the scene

@@ -18,4 +18,9 @@ namespace rg
 
 		m_model->draw(transform->getTransform3D());
 	}
+
+	void MeshComponent::setModel(Model& model)
+	{
+		m_model = &model;
+	}
 } // namespace rg
