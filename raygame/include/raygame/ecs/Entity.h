@@ -1,7 +1,9 @@
 #pragma once
 #include <raygame/ecs/IComponent.h>
 
+#include <concepts>
 #include <memory>
+#include <utility>
 #include <vector>
 
 namespace rg
@@ -64,6 +66,7 @@ namespace rg
 		 * @param deltaTime Time in between frames
 		 */
 		void update(float deltaTime);
+		void render();
 
 	private:
 		friend class IComponent;

@@ -18,8 +18,8 @@ namespace rg
 		App(const App&)            = delete;
 		App& operator=(const App&) = delete;
 
-		App(App&&)            = default;
-		App& operator=(App&&) = default;
+		App(App&&)            = delete;
+		App& operator=(App&&) = delete;
 
 		/**
 		 * @brief Creates a new raylib application

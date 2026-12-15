@@ -34,8 +34,8 @@ namespace rg
 	class CameraRender
 	{
 	public:
-		CameraRender(const CameraRender&)            = default;
-		CameraRender& operator=(const CameraRender&) = default;
+		CameraRender(const CameraRender&)            = delete;
+		CameraRender& operator=(const CameraRender&) = delete;
 
 		CameraRender(CameraRender&&)            = delete;
 		CameraRender& operator=(CameraRender&&) = delete;
@@ -52,7 +52,7 @@ namespace rg
 		 * @return true Camera exists and can render
 		 * @return false Camera does not exit and cant render
 		 */
-		explicit operator bool() { return m_camera != nullptr; }
+		explicit operator bool() const { return m_camera != nullptr; }
 
 		/**
 		 * @brief Get the cameras draw mode
@@ -61,7 +61,8 @@ namespace rg
 		[[nodiscard]] CameraDrawMode getDrawMode() const;
 
 	private:
-		Camera* m_camera{nullptr};
+		Camera*        m_camera{nullptr};
+		CameraDrawMode m_mode{CameraDrawMode::E3D};
 	};
 
 	/**
@@ -70,24 +71,14 @@ namespace rg
 	class Camera
 	{
 	public:
-		/**
-		 * @brief Creates a new 3D camera
-		 * @param position Camera position
-		 * @param rotation Camera rotation
-		 */
-		Camera(Vector3 position, Vector3 rotation);
+		Camera(Vector3 position, Vector3 target);
 
 		/**
 		 * @brief Default constructs a 3D camera
 		 */
 		Camera();
 
-		/**
-		 * @brief Creates a new 2D camera
-		 * @param position Camera position
-		 * @param rotation Camera rotation
-		 */
-		Camera(Vector2 position, float rotation);
+		Camera(Vector2 target, float rotation);
 
 		/**
 		 * @brief Set the cameras perspective
@@ -101,23 +92,9 @@ namespace rg
 		 */
 		void setPosition(Vector3 position);
 
-		/**
-		 * @brief Set the cameras position
-		 * @param position Camera position
-		 */
-		void setPosition(Vector2 position);
-
-		/**
-		 * @brief Set the camera rotation
-		 * @param rotation Camera rotation
-		 */
-		void setRotation(Vector3 rotation);
-
-		/**
-		 * @brief Set cameras rotation
-		 * @param rotation Camera rotation
-		 */
-		void setRotation(float rotation);
+		void setTarget(Vector3 target);
+		void setCameraTarget(Vector2 target);
+		void setCameraRotation(float rotation);
 
 		/**
 		 * @brief Set the camera 2D zoom
@@ -142,6 +119,7 @@ namespace rg
 		 * @param mode New draw mode
 		 */
 		void setDrawMode(CameraDrawMode mode);
+		void updateFirstPerson();
 
 		/**
 		 * Begins rendering using this camera
@@ -153,12 +131,11 @@ namespace rg
 		 * @return Vector3 Camera position
 		 */
 		[[nodiscard]] Vector3 getPosition() const { return m_camera3D.position; }
-
-		/**
-		 * @brief Get the camera rotation
-		 * @return Vector3 Camera rotation
-		 */
-		[[nodiscard]] Vector3 getRotation() const { return m_camera3D.target; }
+		[[nodiscard]] Vector3 getTarget() const { return m_camera3D.target; }
+		[[nodiscard]] Vector2 getCameraTarget() const { return m_camera2D.target; }
+		[[nodiscard]] float   getCameraRotation() const { return m_camera2D.rotation; }
+		[[nodiscard]] float   getCameraZoom() const { return m_camera2D.zoom; }
+		[[nodiscard]] Vector2 getCameraOffset() const { return m_camera2D.offset; }
 
 		/**
 		 * @brief Get the cameras FOV
@@ -170,21 +147,26 @@ namespace rg
 		 * @brief Get the raw raylib camera
 		 * @return Camera& Raylib camera
 		 */
-		[[nodiscard]] Camera3D& getCamera3D() { return m_camera3D; }
+		[[nodiscard]] Camera3D&       getCamera3D() { return m_camera3D; }
+		[[nodiscard]] const Camera3D& getCamera3D() const { return m_camera3D; }
 
 		/**
 		 * @brief Get the raw raylib camera
 		 * @return Camera& Raylib camera
 		 */
-		[[nodiscard]] Camera2D& getCamera2D() { return m_camera2D; }
+		[[nodiscard]] Camera2D&       getCamera2D() { return m_camera2D; }
+		[[nodiscard]] const Camera2D& getCamera2D() const { return m_camera2D; }
 
 		/**
 		 * @brief Get the cameras draw mode
 		 * @return CameraDrawMode Camera draw mode
 		 */
-		[[nodiscard]] CameraDrawMode getDrawMode() { return m_drawMode; }
+		[[nodiscard]] CameraDrawMode getDrawMode() const { return m_drawMode; }
 
 	private:
+		void initializeCamera3D(Vector3 position, Vector3 target);
+		void initializeCamera2D(Vector2 target, float rotation);
+
 		Camera3D m_camera3D{};
 		Camera2D m_camera2D{};
 

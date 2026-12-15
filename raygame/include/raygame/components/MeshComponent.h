@@ -23,6 +23,7 @@ namespace rg
 		 * @param deltaTime Time in between frames
 		 */
 		void update(float deltaTime) override;
+		void render() override;
 
 		/**
 		 * @brief Set the mesh model to a different one

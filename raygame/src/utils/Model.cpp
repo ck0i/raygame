@@ -1,15 +1,36 @@
 #include <raygame/utils/Model.h>
 
 #include <filesystem>
+#include <utility>
 
 namespace rg
 {
 	Model::Model(const std::string& modelPath)
 	{
-		auto        path = std::filesystem::absolute(modelPath);
-		std::string absolutePath(path.c_str());
+		const std::string absolutePath = std::filesystem::absolute(modelPath).string();
 
 		m_model = LoadModel(absolutePath.c_str());
+
+		if (!IsModelValid(m_model))
+			TraceLog(LOG_WARNING, "MODEL: Failed to load model: %s", absolutePath.c_str());
+	}
+
+	Model::Model(Model&& other) noexcept
+	    : m_model(other.m_model), m_textures(std::move(other.m_textures))
+	{
+		other.m_model = {};
+	}
+
+	Model& Model::operator=(Model&& other) noexcept
+	{
+		if (this == &other) return *this;
+
+		UnloadModel(m_model);
+		m_model       = other.m_model;
+		m_textures    = std::move(other.m_textures);
+		other.m_model = {};
+
+		return *this;
 	}
 
 	Model::~Model()
@@ -19,6 +40,8 @@ namespace rg
 
 	void Model::draw(Transform3D transform)
 	{
+		if (!IsModelValid(m_model)) return;
+
 		auto position = transform.getPosition();
 		auto tScale   = transform.getScale();
 
@@ -32,11 +55,31 @@ namespace rg
 		DrawModel(m_model, Vector3Zero(), 1.0F, WHITE);
 	}
 
-	void Model::setTexture(rg::Texture& texture)
+	bool Model::setTexture(Texture&& texture)
 	{
-		m_texture = &texture;
+		if (!IsModelValid(m_model) || !texture.isValid()) return false;
+
+		Texture* storedTexture = nullptr;
+		for (auto& ownedTexture : m_textures)
+		{
+			if (ownedTexture.getType() == texture.getType())
+			{
+				ownedTexture  = std::move(texture);
+				storedTexture = &ownedTexture;
+				break;
+			}
+		}
+
+		if (storedTexture == nullptr)
+		{
+			m_textures.push_back(std::move(texture));
+			storedTexture = &m_textures.back();
+		}
+
 		SetMaterialTexture(&m_model.materials[0],
-		    static_cast<int>(m_texture->getType()),
-		    *m_texture->getTex2D());
+		    static_cast<int>(storedTexture->getType()),
+		    *storedTexture->getTex2D());
+
+		return true;
 	}
 } // namespace rg

@@ -13,6 +13,9 @@ namespace rg
 
 	App::~App()
 	{
+		if (m_hasCalledBeginFrame)
+			EndDrawing();
+
 		CloseWindow();
 	}
 

@@ -26,6 +26,7 @@ namespace rg
 		 * @param deltaTime Time in between frames
 		 */
 		virtual void update(float deltaTime) = 0;
+		virtual void render() {}
 
 		/**
 		 * @brief Get components owner

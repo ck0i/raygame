@@ -6,6 +6,15 @@ namespace rg
 	{
 		for (auto& [entityId, entity] : m_entities)
 			entity.update(deltaTime);
+
+		for (auto& system : m_systems)
+			system->update(*this, deltaTime);
+	}
+
+	void Scene::render()
+	{
+		for (auto& [entityId, entity] : m_entities)
+			entity.render();
 	}
 
 	EntityId Scene::addEntity(Entity& entity)

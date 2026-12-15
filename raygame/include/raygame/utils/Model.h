@@ -5,6 +5,7 @@
 #include <raygame/utils/Texture.h>
 
 #include <string>
+#include <vector>
 
 namespace rg
 {
@@ -19,8 +20,8 @@ namespace rg
 		Model(const Model&)            = delete;
 		Model& operator=(const Model&) = delete;
 
-		Model(Model&&)            = default;
-		Model& operator=(Model&&) = default;
+		Model(Model&& other) noexcept;
+		Model& operator=(Model&& other) noexcept;
 
 		/**
 		 * @brief Loads a new model from a target path
@@ -40,10 +41,11 @@ namespace rg
 		 * @brief Set the model texture
 		 * @param texture New model texture
 		 */
-		void setTexture(rg::Texture& texture);
+		[[nodiscard]] bool setTexture(Texture&& texture);
+		[[nodiscard]] bool isValid() const { return IsModelValid(m_model); }
 
 	private:
-		RayLibModel  m_model{};
-		rg::Texture* m_texture{nullptr};
+		RayLibModel          m_model{};
+		std::vector<Texture> m_textures;
 	};
 } // namespace rg

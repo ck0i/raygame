@@ -33,8 +33,8 @@ namespace rg
 		Texture(const Texture&)            = delete;
 		Texture& operator=(const Texture&) = delete;
 
-		Texture(Texture&&)            = default;
-		Texture& operator=(Texture&&) = default;
+		Texture(Texture&& other) noexcept;
+		Texture& operator=(Texture&& other) noexcept;
 
 		/**
 		 * @brief Loads a texture from a path
@@ -50,13 +50,15 @@ namespace rg
 		 * @brief Get the texture 2D
 		 * @return Texture2D* Raylib texture 2D
 		 */
-		[[nodiscard]] Texture2D* getTex2D() { return &m_texture; }
+		[[nodiscard]] Texture2D*       getTex2D() { return &m_texture; }
+		[[nodiscard]] const Texture2D* getTex2D() const { return &m_texture; }
 
 		/**
 		 * @brief Get the texture type
 		 * @return TextureType Texture type
 		 */
 		[[nodiscard]] TextureType getType() const { return m_type; }
+		[[nodiscard]] bool        isValid() const { return m_texture.id != 0; }
 
 	private:
 		Texture2D   m_texture{};

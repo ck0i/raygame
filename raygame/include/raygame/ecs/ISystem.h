@@ -1,11 +1,9 @@
 #pragma once
-#include <raygame/ecs/Entity.h>
-#include <raygame/ecs/IComponent.h>
-
-#include <vector>
 
 namespace rg
 {
+	class Scene;
+
 	/**
 	 * @brief Specific implementation for systems. Takes targeted components, and transforms/updates them.
 	 */
@@ -21,10 +19,6 @@ namespace rg
 		ISystem()          = default;
 		virtual ~ISystem() = default;
 
-		/**
-		 * @brief Updates the component systems
-		 * @param entities List of entities
-		 */
-		virtual void update(const std::vector<Entity>& entities) = 0;
+		virtual void update(Scene& scene, float deltaTime) = 0;
 	};
 } // namespace rg

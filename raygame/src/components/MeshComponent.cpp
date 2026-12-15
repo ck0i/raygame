@@ -10,9 +10,13 @@ namespace rg
 
 	void MeshComponent::update(float deltaTime)
 	{
+	}
+
+	void MeshComponent::render()
+	{
 		if (m_model == nullptr) return;
 
-		auto* transform = getOwner()->getComponent<TransformComponent>(); // TODO: Move eventually
+		auto* transform = getOwner()->getComponent<TransformComponent>();
 		if (transform == nullptr)
 			return;
 

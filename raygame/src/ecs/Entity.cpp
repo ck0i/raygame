@@ -25,4 +25,10 @@ namespace rg
 		for (auto& component : m_components)
 			component->update(deltaTime);
 	}
+
+	void Entity::render()
+	{
+		for (auto& component : m_components)
+			component->render();
+	}
 } // namespace rg
