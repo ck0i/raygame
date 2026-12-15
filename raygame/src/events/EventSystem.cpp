@@ -12,7 +12,7 @@ namespace rg
 	void EventSystem::removeListener(IEventListener* listener)
 	{
 		auto iter = std::ranges::find(m_listeners, listener);
-		if (iter == m_listeners.end())
+		if (iter != m_listeners.end())
 			m_listeners.erase(iter);
 	}
 
